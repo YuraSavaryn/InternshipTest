@@ -1,4 +1,4 @@
-from interface import MnistClassifierInterface
+from mnist_interface import MnistClassifierInterface
 
 class MnistClassifier():
     def __init__(self, model: MnistClassifierInterface):

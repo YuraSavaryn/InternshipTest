@@ -5,25 +5,23 @@ from torch.utils.data import DataLoader
 from sklearn.metrics import f1_score, classification_report
 import numpy as np
 
-from interface import MnistClassifierInterface
+from mnist_interface import MnistClassifierInterface
 
-
-class MnistNeuralNetwork(nn.Module, MnistClassifierInterface):
-    def __init__(self, input_size, hidden_size, output_size=10):
+class MnistCNN(nn.Module, MnistClassifierInterface):
+    def __init__(self, conv1_out, conv2_out, hidden_size, output_size=10):
         super().__init__()
         self.model = nn.Sequential(
+            nn.Conv2d(1, conv1_out, kernel_size=3),
+            nn.LeakyReLU(0.1),
+            nn.MaxPool2d(2),
+
+            nn.Conv2d(conv1_out, conv2_out, kernel_size=3),
+            nn.LeakyReLU(0.1),
+            nn.MaxPool2d(2),
+
             nn.Flatten(),
-            nn.Linear(input_size, hidden_size),
+            nn.Linear(conv2_out * 5 * 5, hidden_size),
             nn.LeakyReLU(0.1),
-
-            nn.Dropout(0.2),
-            nn.Linear(hidden_size, hidden_size),
-            nn.LeakyReLU(0.1),
-
-            nn.Dropout(0.2),
-            nn.Linear(hidden_size, hidden_size),
-            nn.LeakyReLU(0.1),
-
             nn.Linear(hidden_size, output_size),
         )
 
@@ -33,7 +31,6 @@ class MnistNeuralNetwork(nn.Module, MnistClassifierInterface):
 
     def train_model(self, train_dataset):
         train_loader = DataLoader(train_dataset, batch_size=512, shuffle=True)
-
         optimizer = optim.Adam(self.parameters(), lr=0.001, weight_decay=0.001)
         loss_func = nn.CrossEntropyLoss()
 
@@ -50,8 +47,7 @@ class MnistNeuralNetwork(nn.Module, MnistClassifierInterface):
 
                 loss.backward()
                 optimizer.step()
-            print(f"Epoch: {epoch+1}/{epochs} | Loss: {loss_epoch:.3f}")
-
+            print(f"Epoch: {epoch + 1}/{epochs} | Loss: {loss_epoch:.3f}")
 
     def predict(self, test_dataset):
         test_loader = DataLoader(test_dataset, batch_size=512, shuffle=False)
@@ -71,7 +67,7 @@ class MnistNeuralNetwork(nn.Module, MnistClassifierInterface):
         report = classification_report(all_targets, all_predictions)
 
         print("Test predictions:")
-        print(f"Weighted f1-score: {f1:.4f}")
+        print(f"weighted f1-score: {f1:.4f}")
         print("\nClassification Report:\n")
         print(report)
 

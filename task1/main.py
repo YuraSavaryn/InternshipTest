@@ -1,8 +1,8 @@
 from torchvision import datasets, transforms
 
-from random_forest import MnistRandomForest
-from neural_network import MnistNeuralNetwork
-from cnn import MnistCNN
+from mnist_random_forest import MnistRandomForest
+from mnist_neural_network import MnistNeuralNetwork
+from mnist_cnn import MnistCNN
 from mnist_classifier import MnistClassifier
 
 transform = transforms.Compose([transforms.ToTensor()])

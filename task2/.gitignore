@@ -1,0 +1,11 @@
+venv
+datasets
+
+.idea
+__pycache__
+
+hub
+distilbert-animal-ner
+cv_model
+ner_model
+animal_ner_dataset.jsonl

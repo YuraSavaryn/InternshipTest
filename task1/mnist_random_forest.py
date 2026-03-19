@@ -1,7 +1,7 @@
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import f1_score, classification_report
 
-from interface import MnistClassifierInterface
+from mnist_interface import MnistClassifierInterface
 
 class MnistRandomForest(MnistClassifierInterface):
     def __init__(self):
