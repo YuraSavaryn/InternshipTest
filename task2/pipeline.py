@@ -26,10 +26,8 @@ if __name__ == "__main__":
     file_name = random.choice(os.listdir(class_path))
     file_path = os.path.join(class_path, file_name)
 
-    print('\nEnter, what do you see on the picture')
-    print("Examples of inputs:")
-    print("- I think I see a dog, but maybe it is a sheep.")
-    text = input("Input: ")
+    text = input("Enter what you see in the picture: ")
+    print(f"User input: {text}")
 
     result = pipeline(file_path, text)
     if result:
